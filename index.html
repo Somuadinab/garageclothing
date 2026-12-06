@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garage Clothing Reward Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F6F3EE;
+      --card-surface: #FCFBF9;
+      --border-subtle: #E6E0D6;
+      --ink-primary: #141312;
+      --ink-secondary: #5C5751;
+      --ink-muted: #8C857B;
+      --accent-taupe: #B8AE9F;
+      --verified-green: #3D7A5A;
+      --star-gold: #A68446;
+      --btn-dark: #141312;
+      --btn-dark-hover: #292724;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    .page-wrapper {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 20px 36px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 6.5px;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin-right: -6.5px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      margin-right: -3.2px;
+    }
+
+    .brand-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 0;
+      width: 150px;
+    }
+
+    .brand-divider::before,
+    .brand-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #D4CCC0;
+    }
+
+    .brand-divider span {
+      width: 4px;
+      height: 4px;
+      background-color: #8C7A5B;
+      transform: rotate(45deg);
+      display: block;
+    }
+
+    /* Hero Title */
+    .hero-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--ink-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    .hero-subtitle strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* Digital Reward Card */
+    .reward-card-wrap {
+      margin: 0 auto 22px;
+      max-width: 340px;
+    }
+
+    .reward-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.62 / 1;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F4EFE6;
+      background:
+        radial-gradient(120% 100% at 15% 10%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, #24211E 0%, #141210 52%, #1D1A17 100%);
+      box-shadow:
+        0 18px 34px -10px rgba(20, 19, 18, 0.35),
+        0 4px 10px rgba(20, 19, 18, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    /* Subtle Diagonal Texture Sheen */
+    .reward-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.018) 0px,
+        rgba(255, 255, 255, 0.018) 1px,
+        transparent 1px,
+        transparent 6px
+      );
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-brand {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: #EFE9DF;
+    }
+
+    .card-type {
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      text-align: right;
+      line-height: 1.35;
+      color: rgba(239, 233, 223, 0.55);
+    }
+
+    .card-middle {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      margin: 4px 0;
+    }
+
+    .card-currency {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-right: 2px;
+      color: #E8DFD1;
+    }
+
+    .card-amount {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.5px;
+      color: #FAF6EF;
+    }
+
+    .card-cents {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-weight: 500;
+      align-self: flex-end;
+      margin-bottom: 4px;
+      margin-left: 2px;
+      color: rgba(239, 233, 223, 0.65);
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-meta {
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(239, 233, 223, 0.5);
+    }
+
+    .card-emblem {
+      width: 24px;
+      height: 18px;
+      border: 1px solid rgba(239, 233, 223, 0.28);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(239, 233, 223, 0.6);
+    }
+
+    /* Steps List */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .step-card {
+      background-color: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 1px 2px rgba(20, 19, 18, 0.02);
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--ink-primary);
+      color: #FAF8F5;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    /* Primary CTA Button */
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: var(--btn-dark);
+      color: #FAF8F5;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      padding: 16px 20px;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(20, 19, 18, 0.16);
+      transition: background-color 0.18s ease, transform 0.12s ease;
+      margin-bottom: 42px;
+    }
+
+    .cta-primary:hover {
+      background-color: var(--btn-dark-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Testimonials Section */
+    .reviews-section {
+      margin-bottom: 16px;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .reviews-eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .reviews-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 29px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .reviews-title em {
+      font-style: italic;
+    }
+
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .stars-inline {
+      color: var(--star-gold);
+      letter-spacing: 1px;
+      font-size: 11px;
+    }
+
+    .reviews-summary strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .review-card {
+      background-color: var(--card-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 15px 16px;
+      box-shadow: 0 1px 2px rgba(20, 19, 18, 0.02);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--ink-primary);
+      color: #FAF8F5;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reviewer-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reviewer-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .verified-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--verified-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .reviewer-meta {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .review-stars {
+      color: var(--star-gold);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .review-body {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* Sticky Bottom Footer Bar */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--ink-primary);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .sticky-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 280px;
+      padding: 11px 22px;
+      border: 1px solid rgba(250, 248, 245, 0.32);
+      border-radius: 5px;
+      color: #FAF8F5;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sticky-cta:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(250, 248, 245, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-wrapper">
+    <!-- Top Brand Header -->
+    <header class="brand-header">
+      <div class="brand-wordmark">GARAGE</div>
+      <div class="brand-sub">MONTREAL &bull; 1975</div>
+      <div class="brand-divider" aria-hidden="true"><span></span></div>
+    </header>
+
+    <!-- Hero Title -->
+    <section class="hero-section">
+      <h1 class="hero-title">Garage Clothing <em>Rewards</em><br>Program</h1>
+      <p class="hero-subtitle">Claim your <strong>$750 Garage Clothing reward</strong></p>
+    </section>
+
+    <!-- Digital Reward Card -->
+    <section class="reward-card-wrap" aria-label="$750 Garage Clothing Digital Reward Card">
+      <div class="reward-card">
+        <div class="card-top">
+          <span class="card-brand">GARAGE</span>
+          <span class="card-type">DIGITAL<br>REWARD</span>
+        </div>
+        <div class="card-middle">
+          <span class="card-currency">$</span>
+          <span class="card-amount">750</span>
+          <span class="card-cents">.00</span>
+        </div>
+        <div class="card-bottom">
+          <span class="card-meta">COLLECTIF &nbsp;&bull;&nbsp; GARAGECLOTHING.COM</span>
+          <span class="card-emblem" aria-hidden="true">G</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process -->
+    <section class="steps-list" aria-label="How to claim">
+      <div class="step-card">
+        <div class="step-badge">1</div>
+        <div class="step-label">Click "Claim Now"</div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge">2</div>
+        <div class="step-label">Enter your email and basic info</div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge">3</div>
+        <div class="step-label">Complete 4–5 sponsored deals</div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge">4</div>
+        <div class="step-label">Enjoy your $750 Garage Clothing reward</div>
+      </div>
+    </section>
+
+    <!-- Main Call-To-Action -->
+    <a href="https://linkthem.net/?offer_id=3858&aff_id=9512" class="cta-primary">
+      CLAIM NOW <span aria-hidden="true">&rarr;</span>
+    </a>
+
+    <!-- Member Reviews -->
+    <section class="reviews-section" aria-label="Member Reviews">
+      <div class="reviews-header">
+        <div class="reviews-eyebrow">MEMBER REVIEWS</div>
+        <h2 class="reviews-title">What <em>Members</em> Say</h2>
+        <div class="reviews-summary">
+          <span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span><strong>4.9</strong> &middot; 12,430 reviews</span>
+        </div>
+      </div>
+
+      <div class="reviews-list">
+        <article class="review-card">
+          <div class="review-top">
+            <div class="reviewer-avatar" aria-hidden="true">J</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name-row">
+                <span class="reviewer-name">Jasmine R.</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <div class="reviewer-meta">Brooklyn, NY &middot; 2 days ago</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-body">
+            Was eyeing the low-rise baggy jeans and zip hoodie for months. Did the steps after work, card hit my email same night. Picked up a whole new haul.
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="reviewer-avatar" aria-hidden="true">M</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name-row">
+                <span class="reviewer-name">Maya K.</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <div class="reviewer-meta">Los Angeles, CA &middot; 1 week ago</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-body">
+            Honestly didn't believe it till the email came through. Used mine on the Estelle cargo pants and a few sleek seamless tops — would do it again.
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="reviewer-avatar" aria-hidden="true">A</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name-row">
+                <span class="reviewer-name">Ashley T.</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <div class="reviewer-meta">Chicago, IL &middot; 2 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-body">
+            Quick and legit. Took maybe 40 mins to finish the deals. Got the oversized fleece jacket and baby tees I'd been saving for.
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="reviewer-avatar" aria-hidden="true">D</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name-row">
+                <span class="reviewer-name">Danielle P.</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <div class="reviewer-meta">Miami, FL &middot; 3 weeks ago</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-body">
+            My friend told me about this and I thought no way. Card landed in 24h. Denim skirt, ribbed tank tops, and a shoulder bag sorted.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Bar -->
+  <footer class="sticky-footer">
+    <a href="https://linkthem.net/?offer_id=3858&aff_id=9512" class="sticky-cta">
+      CLAIM NOW <span aria-hidden="true">&rarr;</span>
+    </a>
+  </footer>
+
+</body>
+</html>
